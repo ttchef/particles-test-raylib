@@ -1,6 +1,5 @@
 
 #include "darray.h"
-#define STB_IMAGE_IMPLEMENTATION
 #include "common.h"
 #include "particle.h"
 
