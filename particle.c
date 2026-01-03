@@ -8,7 +8,7 @@ void addRandomParticle(Particle **particles, Vector2 spawn, Vector2 acc) {
     Particle p = {
         .pos = spawn,
         .acc = acc,
-        .radius = rand() % 20 + 5,
+        .radius = rand() % 15 + 5,
         .color = (Color){RAND_COLOR_VAL, RAND_COLOR_VAL, RAND_COLOR_VAL, 255},
     };
     p.oldPos = p.pos;
