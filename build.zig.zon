@@ -1,0 +1,22 @@
+.{
+    .name = .particles_test_raylib,
+    .version = "0.0.0",
+    .fingerprint = 0x46f34ad0755da8bd,
+    .minimum_zig_version = "0.16.0-dev.1484+d0ba6642b",
+    .dependencies = .{
+        .raylib = .{
+            .url = "git+https://github.com/raysan5/raylib#35fc8ece44f899b420c7a227b2f307ba48ff48d2",
+            .hash = "raylib-5.6.0-dev-whq8uEKcDAV_Gm9OiSfUxMqhfPsvcWo5KV7peqgJNzIK",
+        },
+        .stb = .{
+            .url = "git+https://github.com/nothings/stb#f1c79c02822848a9bed4315b12c8c8f3761e1296",
+            .hash = "N-V-__8AABQ7TgCnPlp8MP4YA8znrjd6E-ZjpF1rvrS8J_2I",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "README.md",
+    },
+}

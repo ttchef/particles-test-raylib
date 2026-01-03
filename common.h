@@ -9,7 +9,7 @@
 #include <raylib.h>
 #include <raymath.h>
 
-#include "stb_image.h"
+#include <stb_image.h>
 #include "darray.h"
 
 const int32_t WIDTH = 1200;
