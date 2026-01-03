@@ -13,6 +13,7 @@ typedef struct Particle {
     Color color;
 } Particle;
 
+void addRandomParticle(Particle** particles, Vector2 spawn, Vector2 acc);
 void updateParticles(Particle* particles, float dt);
 void applyGravity(Particle* particles, Vector2 gravity);
 void applyCircleConstraint(Particle* particles, Vector2 center, float radius);

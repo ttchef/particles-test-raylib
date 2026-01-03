@@ -7,31 +7,31 @@
 #include <raylib.h>
 
 #define PHYSICS_SUBSTEPS (8)
-#define RAND_COLOR_VAL (rand() % 200 + 55)
 
 int main() {
     InitWindow(WIDTH, HEIGHT, "Particles");
     SetTargetFPS(60);
 
     Particle* particles = darrayCreate(Particle);
-    for (int32_t i = 0; i < 100; i++) {
-        Particle p = {
-            .pos.x = rand() % WIDTH,
-            .pos.y = rand() % HEIGHT,
-            .radius = rand() % 20 + 5,
-            .color = (Color){RAND_COLOR_VAL, RAND_COLOR_VAL, RAND_COLOR_VAL, 255},
-        };
-        p.oldPos = p.pos;
-        darrayPush(particles, p);
-    }
 
     Vector2 gravity = (Vector2){0.0f, 1000.0f};
     Vector2 constraintCenter = (Vector2){WIDTH / 2, HEIGHT / 2};
     float constraintRadius = 400.0f;
 
+    float spawnAngle = 0.0f;
+    Vector2 spawnPos = (Vector2){WIDTH / 2.0f + cosf(spawnAngle) * constraintRadius * 0.75f, HEIGHT / 2.0f + sinf(spawnAngle) * constraintRadius * 0.75f};
     float dt = 0.0f;
+    float time = 0.0f;
     while (!WindowShouldClose()) {
         dt = GetFrameTime();
+        time += dt;
+
+        if (time > 0.1f) {
+            time = 0.0f;
+            spawnAngle += 0.1f;
+            spawnPos = (Vector2){WIDTH / 2.0f + cosf(spawnAngle) * constraintRadius * 0.75f, HEIGHT / 2.0f + sinf(spawnAngle) * constraintRadius * 0.75f};
+            addRandomParticle(&particles, spawnPos, (Vector2){0, 0});
+        }
 
         const uint32_t subSteps = PHYSICS_SUBSTEPS;
         const float subDt = dt / (float)subSteps;
@@ -50,6 +50,8 @@ int main() {
             drawParticles(particles);
         EndDrawing();
     }
+
+    darrayDestroy(particles);
 
     CloseWindow();
 }

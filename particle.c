@@ -1,6 +1,22 @@
 
 #include "particle.h"
 
+#define RAND_COLOR_VAL (rand() % 200 + 55)
+
+void addRandomParticle(Particle **particles, Vector2 spawn, Vector2 acc) {
+    if (!*particles) return;
+    Particle p = {
+        .pos = spawn,
+        .acc = acc,
+        .radius = rand() % 20 + 5,
+        .color = (Color){RAND_COLOR_VAL, RAND_COLOR_VAL, RAND_COLOR_VAL, 255},
+    };
+    p.oldPos = p.pos;
+    Particle* tmp = *particles;
+    darrayPush(tmp, p);
+    *particles = tmp;
+}
+
 void updateParticles(Particle* particles, float dt) {
     if (!particles) return;
     for (int32_t i = 0; i < darrayLength(particles); i++) {
