@@ -10,6 +10,7 @@
 
 #define PHYSICS_SUBSTEPS (8)
 #define FIXED_DT (1.0f / 120.0f)
+#define SIMULATION_SPEED (100)
 
 Color getColorFromIndex(uint8_t* data, int width, int height, Vector2 pos, Vector2 center, float radius) {
     int x = (int)(pos.x * (float)width  / (float)WIDTH);
@@ -48,10 +49,10 @@ int32_t main(int32_t argc, char** argv) {
     float spawnAngle = 0.0f;
     Vector2 spawnPos = (Vector2){WIDTH / 2.0f + cosf(spawnAngle) * constraintRadius * 0.75f, HEIGHT / 2.0f + sinf(spawnAngle) * constraintRadius * 0.75f};
     float time = 0.0f;
-    while (darrayLength(particles) < 830) {
+    while (darrayLength(particles) < 855) {
         time += FIXED_DT;
 
-        if (time > 0.0001f) {
+        if (time > 0.01f / SIMULATION_SPEED) {
             time = 0.0f;
             spawnAngle += 0.1f;
             spawnPos = (Vector2){WIDTH / 2.0f + cosf(spawnAngle) * constraintRadius * 0.75f, HEIGHT / 2.0f + sinf(spawnAngle) * constraintRadius * 0.75f};
@@ -94,7 +95,7 @@ int32_t main(int32_t argc, char** argv) {
     while (darrayLength(particles2) < darrayLength(particles)) {
         time += FIXED_DT;
 
-        if (time > 0.0001f) {
+        if (time > 0.01f / SIMULATION_SPEED) {
             time = 0.0f;
             spawnAngle += 0.1f;
             spawnPos = (Vector2){WIDTH / 2.0f + cosf(spawnAngle) * constraintRadius * 0.75f, HEIGHT / 2.0f + sinf(spawnAngle) * constraintRadius * 0.75f};
@@ -124,20 +125,21 @@ int32_t main(int32_t argc, char** argv) {
         EndDrawing();
     }
 
+    float dt = 0.0f;
+    time = 0.0f;
+    int32_t opactiyBG = 255;
     while (!WindowShouldClose()) {
-        const uint32_t subSteps = PHYSICS_SUBSTEPS;
-        const float subDt = FIXED_DT / (float)subSteps;
-
-        for (int32_t i = subSteps; i--;) {
-            applyGravity(particles2, gravity);
-            applyCircleConstraint(particles2, constraintCenter, constraintRadius);
-            applyCollision(particles2);
-            updateParticles(particles2, subDt);
+        dt = GetFrameTime();
+        time += dt;
+        if (time > 0.003f) {
+            time = 0.0f;
+            opactiyBG--;
         }
+        if (opactiyBG < 0) opactiyBG = 0;
 
         BeginDrawing();
             ClearBackground(BLACK);
-            DrawRectangle(0, 0, WIDTH, HEIGHT, GRAY);
+            DrawRectangle(0, 0, WIDTH, HEIGHT, (Color){130, 130, 130, opactiyBG});
             DrawCircleV(constraintCenter, constraintRadius, BLACK);
             drawParticles(particles2);
         EndDrawing();
